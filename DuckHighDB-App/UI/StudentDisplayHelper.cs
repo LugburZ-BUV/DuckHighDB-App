@@ -47,7 +47,7 @@ namespace DuckHighDB_App.UI
         /// <summary>
         /// Displays the specified students in a formatted table, including their ID,
         /// first name, last name, class, ssn, and email address.
-        /// Students without an assigned class are displayed as "Ej tilldelad".
+        /// Students without an assigned class are displayed as "N/A.
         /// </summary>
         /// <param name="students">The students to display.</param>
         void DisplayStudents(IEnumerable<Student> students)
@@ -58,7 +58,7 @@ namespace DuckHighDB_App.UI
 
             foreach (var student in students)
             {
-                var className = student.Classes.FirstOrDefault()?.Name ?? "Ej tilldelad";
+                var className = student.Classes.FirstOrDefault()?.Name ?? "N/A";
                 Console.WriteLine($"{student.StudentId,idSpace} {student.FirstName,firstNameSpace} {student.LastName,lastNameSpace} {student.Ssn,ssnSpace} {className,classSpace} {student.Email,emailSpace}");
             }
         }
