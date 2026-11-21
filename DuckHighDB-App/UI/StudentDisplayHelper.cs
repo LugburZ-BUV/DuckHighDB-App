@@ -13,7 +13,7 @@ namespace DuckHighDB_App.UI
         private const int ssnSpace = -17;
         private const int classSpace = -8;
         private const int emailSpace = -30;
-        private const int lineSize = 100;
+        private const int lineSize = 105;
 
 
         /// <summary>
