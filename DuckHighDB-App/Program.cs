@@ -1,6 +1,9 @@
 ﻿using DuckHighDB_App.Models;
 using DuckHighDB_App.UI;
+using DuckHighDB_App.UI.Helpers;
 using DuckHighDB_App.UI.MenuOptions;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 
 namespace DuckHighDB_App
 {
@@ -8,19 +11,44 @@ namespace DuckHighDB_App
     {
         static void Main()
         {
-            ConsoleInputValidation consoleInput = new ();
 
-            DuckHighDbContext dbContext = new();
+            var config = new ConfigurationBuilder()
+                .SetBasePath(Directory.GetCurrentDirectory())
+                .AddJsonFile("appsettings.json")
+                .Build();
+
+            var optionsBuilder = new DbContextOptionsBuilder<DuckHighDbContext>();
+            optionsBuilder.UseSqlServer(config.GetConnectionString("DefaultConnection"));
+
+            DuckHighDbContext dbContext = new(optionsBuilder.Options);
+
+            ConsoleInputValidation consoleInput = new();
+
+            TitleDisplayHelper titleHelper = new(consoleInput);
 
             StudentDisplayHelper studentDisplayHelper = new(consoleInput);
 
-            IMenuOptions[] options = [
-            new AddEmployee("Lägg till ny anställd", consoleInput, dbContext),
-            new AllStudents("Se alla elever", dbContext, studentDisplayHelper),
-            new AllStudentsByClass("Se alla elever per klass", consoleInput, dbContext, studentDisplayHelper),
+            IMenuOptions[] staffOptions = [
+                new AddEmployee("Lägg till ny anställd", consoleInput, dbContext),
+                //new AllEmployees("Se alla anställda", dbContext),
             ];
 
-            MainMenu mainMenu = new(options, consoleInput);
+            IMenuOptions[] studentOptions = [
+                new AllStudents("Se alla elever", dbContext, studentDisplayHelper),
+                new AllStudentsByClass("Se alla elever per klass", consoleInput, dbContext, studentDisplayHelper),
+            ];
+            
+            IMenuOptions[] subjectOptions = [
+/*                new AllSubjects("Se alla ämnen", dbContext)*/
+            ];
+
+            IMenuOptions[] options = [
+            new SubMenu("Anställda", staffOptions, consoleInput, titleHelper),
+            new SubMenu("Elever", studentOptions, consoleInput, titleHelper),
+            new SubMenu("Kurser", subjectOptions, consoleInput, titleHelper),
+            ];
+
+            MainMenu mainMenu = new(options, consoleInput, titleHelper);
 
             while (mainMenu.Show());
         }

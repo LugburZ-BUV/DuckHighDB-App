@@ -24,6 +24,7 @@
 
   <ItemGroup>
     <Folder Include="Services\" />
+    <Folder Include="UI\MenuOptions\Subjects\" />
   </ItemGroup>
 
   <ItemGroup>
