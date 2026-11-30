@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace DuckHighDB_App.UI
+namespace DuckHighDB_App.UI.Helpers
 {
     internal class StudentDisplayHelper(ConsoleInputValidation consoleInput)
     {

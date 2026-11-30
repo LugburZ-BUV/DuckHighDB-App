@@ -1,4 +1,5 @@
 ﻿using DuckHighDB_App.Models;
+using DuckHighDB_App.UI.Helpers;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
