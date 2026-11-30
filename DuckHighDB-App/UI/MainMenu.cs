@@ -1,4 +1,5 @@
-﻿using DuckHighDB_App.UI.MenuOptions;
+﻿using DuckHighDB_App.Models;
+using DuckHighDB_App.UI.MenuOptions;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -40,12 +41,17 @@ namespace DuckHighDB_App.UI
                 Console.Clear();
                 menuOptions[selectedMainMenu - 1].Execute();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                var errorMessage = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+
                 Console.Clear();
                 Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine("Ett fel uppstod när alternativet skulle köras.");
                 Console.ResetColor();
+
+                Console.WriteLine(errorMessage);
+                consoleInput.WaitForEnter();
             }
 
             return true;
