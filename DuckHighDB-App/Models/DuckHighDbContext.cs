@@ -1,16 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 
 namespace DuckHighDB_App.Models;
 
 public partial class DuckHighDbContext : DbContext
 {
-    public DuckHighDbContext()
-    {
-    }
-
     public DuckHighDbContext(DbContextOptions<DuckHighDbContext> options)
         : base(options)
     {
@@ -26,25 +21,17 @@ public partial class DuckHighDbContext : DbContext
 
     public virtual DbSet<Grade> Grades { get; set; }
 
+    public virtual DbSet<NoteType> NoteTypes { get; set; }
+
     public virtual DbSet<Student> Students { get; set; }
+
+    public virtual DbSet<StudentNote> StudentNotes { get; set; }
 
     public virtual DbSet<Subject> Subjects { get; set; }
 
     public virtual DbSet<SubjectAssignment> SubjectAssignments { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
-        if (!optionsBuilder.IsConfigured)
-        {
-            var config = new ConfigurationBuilder()
-                .SetBasePath(Directory.GetCurrentDirectory())
-                .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
-                .Build();
-
-            var connectionString = config.GetConnectionString("DefaultConnection");
-            optionsBuilder.UseSqlServer(connectionString);
-        }
-    }
+    public virtual DbSet<VwGradesLastMonth> VwGradesLastMonths { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -142,6 +129,16 @@ public partial class DuckHighDbContext : DbContext
                 .HasConstraintName("FK__Grades__TeacherI__6E01572D");
         });
 
+        modelBuilder.Entity<NoteType>(entity =>
+        {
+            entity.HasKey(e => e.NoteTypeId).HasName("PK__NoteType__28ABD5CFA3135CFE");
+
+            entity.HasIndex(e => e.Name, "UQ__NoteType__737584F688C94893").IsUnique();
+
+            entity.Property(e => e.NoteTypeId).HasColumnName("NoteTypeID");
+            entity.Property(e => e.Name).HasMaxLength(50);
+        });
+
         modelBuilder.Entity<Student>(entity =>
         {
             entity.HasKey(e => e.StudentId).HasName("PK__Students__32C52A798295BF59");
@@ -180,6 +177,35 @@ public partial class DuckHighDbContext : DbContext
                         j.IndexerProperty<int>("StudentId").HasColumnName("StudentID");
                         j.IndexerProperty<int>("ClassId").HasColumnName("ClassID");
                     });
+        });
+
+        modelBuilder.Entity<StudentNote>(entity =>
+        {
+            entity.HasKey(e => e.NoteId).HasName("PK__StudentN__EACE357FCDD2D201");
+
+            entity.Property(e => e.NoteId).HasColumnName("NoteID");
+            entity.Property(e => e.AddedDate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.Comment).HasMaxLength(500);
+            entity.Property(e => e.EmployeeId).HasColumnName("EmployeeID");
+            entity.Property(e => e.NoteTypeId).HasColumnName("NoteTypeID");
+            entity.Property(e => e.StudentId).HasColumnName("StudentID");
+
+            entity.HasOne(d => d.Employee).WithMany(p => p.StudentNotes)
+                .HasForeignKey(d => d.EmployeeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__StudentNo__Emplo__06CD04F7");
+
+            entity.HasOne(d => d.NoteType).WithMany(p => p.StudentNotes)
+                .HasForeignKey(d => d.NoteTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__StudentNo__NoteT__07C12930");
+
+            entity.HasOne(d => d.Student).WithMany(p => p.StudentNotes)
+                .HasForeignKey(d => d.StudentId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK__StudentNo__Stude__05D8E0BE");
         });
 
         modelBuilder.Entity<Subject>(entity =>
@@ -221,6 +247,21 @@ public partial class DuckHighDbContext : DbContext
                 .HasForeignKey(d => d.TeacherId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK__SubjectAs__Teach__6477ECF3");
+        });
+
+        modelBuilder.Entity<VwGradesLastMonth>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToView("vw_GradesLastMonth");
+
+            entity.Property(e => e.Betyg)
+                .HasMaxLength(1)
+                .IsUnicode(false)
+                .IsFixedLength();
+            entity.Property(e => e.Elev).HasMaxLength(101);
+            entity.Property(e => e.Lärare).HasMaxLength(101);
+            entity.Property(e => e.Ämne).HasMaxLength(50);
         });
 
         OnModelCreatingPartial(modelBuilder);

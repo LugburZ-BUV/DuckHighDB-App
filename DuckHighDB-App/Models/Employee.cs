@@ -29,5 +29,7 @@ public partial class Employee
 
     public virtual EmployeePosition Position { get; set; } = null!;
 
+    public virtual ICollection<StudentNote> StudentNotes { get; set; } = new List<StudentNote>();
+
     public virtual ICollection<SubjectAssignment> SubjectAssignments { get; set; } = new List<SubjectAssignment>();
 }

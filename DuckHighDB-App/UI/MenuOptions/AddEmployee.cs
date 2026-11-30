@@ -16,7 +16,7 @@ namespace DuckHighDB_App.UI.MenuOptions
             .OrderBy(p => p.PositionId)
             .ToList();
 
-            var Departments = dbContext.Departments
+            var departments = dbContext.Departments
             .OrderBy(d => d.DepartmentId)
             .ToList();
 
@@ -39,12 +39,12 @@ namespace DuckHighDB_App.UI.MenuOptions
                 "Ogiltigt val. Ange ett giltigt ID för befattningen.");
 
             Console.WriteLine("Tillgängliga avdelningar:");
-            foreach (var d in Departments)
+            foreach (var d in departments)
             {
                 Console.WriteLine($"{d.DepartmentId}. {d.Name}");
             }
             int department = consoleInput.ReadInteger("Ange avdelning: ", 1, 
-                Departments.Count, 
+                departments.Count, 
                 "Ogiltigt val. Ange ett giltigt ID för avdelningen.");
 
             var newEmployee = new Employee

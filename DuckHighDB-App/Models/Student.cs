@@ -19,5 +19,7 @@ public partial class Student
 
     public virtual ICollection<Grade> Grades { get; set; } = new List<Grade>();
 
+    public virtual ICollection<StudentNote> StudentNotes { get; set; } = new List<StudentNote>();
+
     public virtual ICollection<Class> Classes { get; set; } = new List<Class>();
 }
