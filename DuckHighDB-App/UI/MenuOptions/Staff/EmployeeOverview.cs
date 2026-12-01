@@ -15,7 +15,7 @@ namespace DuckHighDB_App.UI.MenuOptions.Staff
         private const int departmentSpace = -30;
         private const int totalEmployeesSpace = -16;
         private const int teacherCountSpace = -15;
-        private const int lineSize = 80;
+        private const int lineSize = 100;
         private const int centerSpace = -4;
 
         public string Title => title;
@@ -108,7 +108,7 @@ namespace DuckHighDB_App.UI.MenuOptions.Staff
         /// <param name="employees"></param>
         public void DisplayAllEmployees(IEnumerable<Employee> employees)
         {
-            Console.WriteLine(@$"{consoleInput.N1}{"ID",idSpace} {"Namn",departmentSpace} {"Avdelning",departmentSpace} {"Position",teacherCountSpace}");
+            Console.WriteLine(@$"{consoleInput.N1}{"ID",idSpace} {"Namn",departmentSpace} {"Avdelning",departmentSpace} {"Befattning",teacherCountSpace}");
             Console.WriteLine(new string('-', lineSize));
             foreach (var employee in employees)
             {
