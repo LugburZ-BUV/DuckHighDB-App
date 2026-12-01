@@ -3,6 +3,7 @@ using DuckHighDB_App.UI;
 using DuckHighDB_App.UI.Helpers;
 using DuckHighDB_App.UI.MenuOptions;
 using DuckHighDB_App.UI.MenuOptions.Staff;
+using DuckHighDB_App.UI.MenuOptions.Students;
 using DuckHighDB_App.UI.MenuOptions.Subjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -36,8 +37,8 @@ namespace DuckHighDB_App
             ];
 
             IMenuOptions[] studentOptions = [
-                new AllStudents("Se alla elever", dbContext, studentDisplayHelper),
-                new AllStudentsByClass("Se alla elever per klass", consoleInput, dbContext, studentDisplayHelper),
+                //new AllStudents("Se alla elever", dbContext, studentDisplayHelper),
+                new ViewStudents("Klasser & Elever", consoleInput, dbContext, studentDisplayHelper),
             ];
             
             IMenuOptions[] subjectOptions = [
