@@ -2,6 +2,7 @@
 using DuckHighDB_App.UI;
 using DuckHighDB_App.UI.Helpers;
 using DuckHighDB_App.UI.MenuOptions;
+using DuckHighDB_App.UI.MenuOptions.Staff;
 using DuckHighDB_App.UI.MenuOptions.Subjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -30,8 +31,8 @@ namespace DuckHighDB_App
             StudentDisplayHelper studentDisplayHelper = new(consoleInput);
 
             IMenuOptions[] staffOptions = [
+                new EmployeeOverview("Avdelningar & Anställda", consoleInput, dbContext),
                 new AddEmployee("Lägg till ny anställd", consoleInput, dbContext),
-                //new AllEmployees("Se alla anställda", dbContext),
             ];
 
             IMenuOptions[] studentOptions = [
