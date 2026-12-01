@@ -81,7 +81,7 @@ namespace DuckHighDB_App.UI.Helpers
 
 
         /// <summary>
-        /// Stringbuilder for the direction menu.
+        /// Stringbuilder for the sorting direction menu.
         /// </summary>
         /// <returns></returns>
         static StringBuilder BuildDirMenu()

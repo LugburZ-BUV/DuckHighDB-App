@@ -2,6 +2,7 @@
 using DuckHighDB_App.UI;
 using DuckHighDB_App.UI.Helpers;
 using DuckHighDB_App.UI.MenuOptions;
+using DuckHighDB_App.UI.MenuOptions.Subjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 
@@ -39,7 +40,7 @@ namespace DuckHighDB_App
             ];
             
             IMenuOptions[] subjectOptions = [
-/*                new AllSubjects("Se alla ämnen", dbContext)*/
+                new CourseOverview("Visa kurser", consoleInput, dbContext)
             ];
 
             IMenuOptions[] options = [
