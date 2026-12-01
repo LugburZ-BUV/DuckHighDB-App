@@ -40,7 +40,7 @@ namespace DuckHighDB_App
             ];
             
             IMenuOptions[] subjectOptions = [
-                new CourseOverview("Visa aktiva kurser", consoleInput, dbContext)
+                new CourseOverview("Visa kurser", consoleInput, dbContext)
             ];
 
             IMenuOptions[] options = [
