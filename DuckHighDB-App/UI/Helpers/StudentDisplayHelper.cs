@@ -1,4 +1,5 @@
 ﻿using DuckHighDB_App.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -24,6 +25,8 @@ namespace DuckHighDB_App.UI.Helpers
         /// <param name="students">The students to sort and display.</param>
         public void SortAndDisplay(IQueryable<Student> students)
         {
+            students = students.Include(s => s.StudentNotes);
+
             Console.Write(BuildSortMenu());
             var sortChoice = consoleInput.ReadInteger("Ange ditt val: ", 1, 2, "Ogiltigt val. Välj 1 eller 2.");
 
@@ -53,13 +56,13 @@ namespace DuckHighDB_App.UI.Helpers
         void DisplayStudents(IEnumerable<Student> students)
         {
 
-            Console.WriteLine($"{consoleInput.N1}{"ID",idSpace} {"Förnamn",firstNameSpace} {"Efternamn",lastNameSpace} {"Personnummer",ssnSpace} {"Klass",classSpace} {"E-post",emailSpace}");
+            Console.WriteLine($"{consoleInput.N1}{"ID",idSpace} {"Förnamn",firstNameSpace} {"Efternamn",lastNameSpace} {"Personnummer",ssnSpace} {"Klass",classSpace} {"E-post",emailSpace + 5} {"Anteckningar"}");
             Console.WriteLine(new string('-', lineSize));
 
             foreach (var student in students)
             {
                 var className = student.Classes.FirstOrDefault()?.Name ?? "N/A";
-                Console.WriteLine($"{student.StudentId,idSpace} {student.FirstName,firstNameSpace} {student.LastName,lastNameSpace} {student.Ssn,ssnSpace} {className,classSpace} {student.Email,emailSpace}");
+                Console.WriteLine($"{student.StudentId,idSpace} {student.FirstName,firstNameSpace} {student.LastName,lastNameSpace} {student.Ssn,ssnSpace} {className,classSpace} {student.Email,emailSpace} {student.StudentNotes.Count}");
             }
         }
 
