@@ -10,7 +10,7 @@ namespace DuckHighDB_App.UI.MenuOptions
 
     /// <summary>
     /// MenuOption to show all students, user chooses to sort by First/Last name,
-    /// and direction up/down.
+    /// and which direction, up/down.
     /// </summary>
     internal class AllStudents(string title, DuckHighDbContext dbContext, StudentDisplayHelper studentHelper) : IMenuOptions
     {
