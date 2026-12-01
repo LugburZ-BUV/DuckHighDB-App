@@ -39,9 +39,6 @@ namespace DuckHighDB_App.UI.MenuOptions.Subjects
             DisplayAllCourses(subjectsToDisplay, listType);
 
             consoleInput.WaitForEnter($"{consoleInput.N1}Tryck på enter för att gå tillbaka till menyn.");
-
-
-            // Implement logic to display active courses here
         }
 
         /// <summary>
