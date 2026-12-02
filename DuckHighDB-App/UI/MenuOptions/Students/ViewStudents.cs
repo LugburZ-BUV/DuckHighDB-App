@@ -35,6 +35,7 @@ namespace DuckHighDB_App.UI.MenuOptions.Students
                 return;
             }
 
+            Console.Clear();
             var classes = dbContext.Classes
                 .OrderBy(c => c.Name)
                 .ToList();
@@ -60,7 +61,7 @@ namespace DuckHighDB_App.UI.MenuOptions.Students
         /// <summary>
         /// StringBuilder for the Student menu.
         /// </summary>
-        public StringBuilder StudentMenu()
+        private StringBuilder StudentMenu()
         {
             var sb = new StringBuilder();
             sb.AppendLine($"{consoleInput.N1}Välj ett alternativ:");

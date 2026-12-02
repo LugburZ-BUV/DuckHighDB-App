@@ -29,7 +29,7 @@ namespace DuckHighDB_App
 
             TitleDisplayHelper titleHelper = new(consoleInput);
 
-            StudentDisplayHelper studentDisplayHelper = new(consoleInput);
+            StudentDisplayHelper studentDisplayHelper = new(consoleInput, dbContext);
 
             IMenuOptions[] staffOptions = [
                 new EmployeeOverview("Avdelningar & Anställda", consoleInput, dbContext),

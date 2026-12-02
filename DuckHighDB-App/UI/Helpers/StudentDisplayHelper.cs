@@ -6,8 +6,9 @@ using System.Text;
 
 namespace DuckHighDB_App.UI.Helpers
 {
-    internal class StudentDisplayHelper(ConsoleInputValidation consoleInput)
+    internal class StudentDisplayHelper(ConsoleInputValidation consoleInput, DuckHighDbContext dbContext)
     {
+        private const int indexSpace = -10;
         private const int idSpace = -6;
         private const int firstNameSpace = -15;
         private const int lastNameSpace = -15;
@@ -42,8 +43,11 @@ namespace DuckHighDB_App.UI.Helpers
                 students = dirChoice == 1 ? students.OrderBy(s => s.LastName) : students.OrderByDescending(s => s.LastName);
             }
 
-            DisplayStudents(students);
+            var sortedStudents = students.ToList();
+
+            DisplayStudents(sortedStudents);
             Console.WriteLine();
+            ShowNoteOption(sortedStudents);
             consoleInput.WaitForEnter();
         }
 
@@ -56,14 +60,31 @@ namespace DuckHighDB_App.UI.Helpers
         void DisplayStudents(IEnumerable<Student> students)
         {
 
-            Console.WriteLine($"{consoleInput.N1}{"ID",idSpace} {"Förnamn",firstNameSpace} {"Efternamn",lastNameSpace} {"Personnummer",ssnSpace} {"Klass",classSpace} {"E-post",emailSpace + 5} {"Anteckningar"}");
+            Console.WriteLine($"{consoleInput.N1}{"Index",indexSpace} {"ID",idSpace} {"Förnamn",firstNameSpace} {"Efternamn",lastNameSpace} {"Personnummer",ssnSpace} {"Klass",classSpace} {"E-post",emailSpace + 5} {"Anteckningar"}");
             Console.WriteLine(new string('-', lineSize));
-
+            int index = 1;
             foreach (var student in students)
             {
                 var className = student.Classes.FirstOrDefault()?.Name ?? "N/A";
-                Console.WriteLine($"{student.StudentId,idSpace} {student.FirstName,firstNameSpace} {student.LastName,lastNameSpace} {student.Ssn,ssnSpace} {className,classSpace} {student.Email,emailSpace} {student.StudentNotes.Count}");
+                Console.WriteLine($"{index++,indexSpace} {student.StudentId,idSpace} {student.FirstName,firstNameSpace} {student.LastName,lastNameSpace} {student.Ssn,ssnSpace} {className,classSpace} {student.Email,emailSpace} {student.StudentNotes.Count}");
             }
+        }
+
+
+        void ShowNoteOption(List<Student> students) 
+        {
+            Console.Write(BuildNoteMenu(students));
+            int choice = consoleInput.ReadInteger($"{consoleInput.N1}Ange val: ", 1, students.Count + 1, "Ogiltigt val.");
+
+            if (choice == students.Count + 1) 
+            {
+                return;
+            }
+
+            var studentNoteHelper = new StudentNoteHelper(consoleInput, dbContext);
+
+            var selectedStudent = students[choice - 1];
+            studentNoteHelper.DisplayStudentNotes(selectedStudent);
         }
 
 
@@ -94,6 +115,20 @@ namespace DuckHighDB_App.UI.Helpers
             sb.AppendLine();
             sb.AppendLine("[1] > Stigande: A-Ö");
             sb.AppendLine("[2] > Fallande: Ö-A");
+            sb.AppendLine();
+            return sb;
+        }
+
+        /// <summary>
+        /// Stringbuilder for the option to show the notes for the selected student.
+        /// </summary>
+        /// <returns></returns>
+        private StringBuilder BuildNoteMenu(List<Student> students)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("Ange index för att se elevens anteckningar");
+            sb.AppendLine();
+            sb.AppendLine($"[{students.Count +1}] > Tillbaka");
             sb.AppendLine();
             return sb;
         }

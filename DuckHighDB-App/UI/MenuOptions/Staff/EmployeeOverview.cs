@@ -37,6 +37,7 @@ namespace DuckHighDB_App.UI.MenuOptions.Staff
             }
             else if (choice == 2)
             {
+                Console.Clear();
                 var employees = dbContext.Employees
                     .Include(e => e.Department)
                     .Include(e => e.Position)
@@ -47,8 +48,9 @@ namespace DuckHighDB_App.UI.MenuOptions.Staff
             }
             else if (choice == 1)
             {
+                Console.Clear();
                 DisplayAllDepartments(departments);
-                Console.WriteLine($"{consoleInput.N1}Välj index for att se avdelingens anställda,{consoleInput.N1}eller ange {departments.Count + 1} för att gå tillbaka till huvudmenyn");
+                Console.WriteLine($"{consoleInput.N1}Ange index for att se avdelingens anställda.{consoleInput.N1}{consoleInput.N1}[{departments.Count + 1}] > Tillbaka");
                 choice = consoleInput.ReadInteger($"{consoleInput.N1}Ange val: ", 1, departments.Count + 2, "Ogiltigt val. Ange giltigt index.");
                 if (choice == departments.Count + 1)
                 {
