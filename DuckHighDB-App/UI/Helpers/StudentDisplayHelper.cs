@@ -49,8 +49,8 @@ namespace DuckHighDB_App.UI.Helpers
 
         /// <summary>
         /// Displays the specified students in a formatted table, including their ID,
-        /// first name, last name, class, ssn, and email address.
-        /// Students without an assigned class are displayed as "N/A.
+        /// first name, last name, class, ssn, email address, and number of notes.
+        /// Students without an assigned class are displayed as "N/A".
         /// </summary>
         /// <param name="students">The students to display.</param>
         void DisplayStudents(IEnumerable<Student> students)
