@@ -35,6 +35,7 @@ namespace DuckHighDB_App.UI.MenuOptions.Students
                 return;
             }
 
+            Console.Clear();
             var classes = dbContext.Classes
                 .OrderBy(c => c.Name)
                 .ToList();
