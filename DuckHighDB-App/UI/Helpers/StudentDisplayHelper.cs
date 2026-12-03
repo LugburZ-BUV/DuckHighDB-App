@@ -24,7 +24,7 @@ namespace DuckHighDB_App.UI.Helpers
         /// Students can be sorted by first name or last name in ascending or descending order.
         /// </summary>
         /// <param name="students">The students to sort and display.</param>
-        public void SortAndDisplay(IQueryable<Student> students)
+        public List<Student> SortAndDisplay(IQueryable<Student> students)
         {
             students = students.Include(s => s.StudentNotes);
 
@@ -47,7 +47,8 @@ namespace DuckHighDB_App.UI.Helpers
 
             DisplayStudents(sortedStudents);
             Console.WriteLine();
-            ShowNoteOption(sortedStudents);
+
+            return sortedStudents;
         }
 
         /// <summary>
@@ -73,7 +74,7 @@ namespace DuckHighDB_App.UI.Helpers
         /// Option to see notes for a student or return to previous menu.
         /// </summary>
         /// <param name="students"></param>
-        void ShowNoteOption(List<Student> students) 
+        public void ShowNoteOption(List<Student> students) 
         {
             Console.Write(BuildNoteMenu(students));
             int choice = consoleInput.ReadInteger($"{consoleInput.N1}Ange val: ", 1, students.Count + 1, "Ogiltigt val.");

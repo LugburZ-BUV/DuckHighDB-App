@@ -42,9 +42,12 @@ namespace DuckHighDB_App.UI.Helpers
             if (choice == 1)
             {
                 AddNote(student);
+                consoleInput.WaitForEnter();
+                return;
             }
-            consoleInput.WaitForEnter();
+
             return;
+            
 
         }
 
