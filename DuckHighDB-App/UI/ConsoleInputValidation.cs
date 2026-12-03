@@ -125,7 +125,7 @@ namespace DuckHighDB_App.UI
         /// <param name="message">The message to display.</param>
         public void WaitForEnter(string message = DefaultWaitMessage)
         {
-            Console.WriteLine(message);
+            Console.Write(message);
             ReadLineOrThrow();
         }
 
