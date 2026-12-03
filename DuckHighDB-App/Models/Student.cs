@@ -11,7 +11,7 @@ public partial class Student
 
     public string LastName { get; set; } = null!;
 
-    public string? Gender { get; set; }
+    public string Gender { get; set; } = null!;
 
     public string Ssn { get; set; } = null!;
 
