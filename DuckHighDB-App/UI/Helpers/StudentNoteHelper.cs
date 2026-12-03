@@ -32,19 +32,7 @@ namespace DuckHighDB_App.UI.Helpers
             {
                 foreach (var note in notes)
                 {
-                    //Change the console color based on the note type for better visibility
-                    Console.ForegroundColor = note.NoteType.Name.ToLower() switch
-                    {
-                        "varning" => ConsoleColor.Red,
-                        "frånvaro" => ConsoleColor.Yellow,
-                        "beröm" => ConsoleColor.Green,
-                        _ => ConsoleColor.Cyan //Default color for other note types
-                    };
-
-                    Console.Write($"[{note.NoteType.Name}] ");
-                    Console.ResetColor();
-                    Console.WriteLine($"({note.AddedDate:yyyy-MM-dd} - {note.Employee.FirstName} {note.Employee.LastName})");
-                    Console.WriteLine($"{note.Comment}{consoleInput.N1}");
+                    PrintNote(note);
                 }
             }
 
@@ -55,7 +43,6 @@ namespace DuckHighDB_App.UI.Helpers
             {
                 AddNote(student);
             }
-
             consoleInput.WaitForEnter();
             return;
 
@@ -123,7 +110,29 @@ namespace DuckHighDB_App.UI.Helpers
             };
             dbContext.StudentNotes.Add(newNote);
             dbContext.SaveChanges();
-            Console.WriteLine($"{consoleInput.N1}Anteckningen har lagts till.");
+            Console.WriteLine($"{consoleInput.N1}Anteckningen har lagts till:");
+            PrintNote(newNote);
+        }
+
+        /// <summary>
+        /// Prints the given note with color for NoteType and formatted for readability.
+        /// </summary>
+        /// <param name="note"></param>
+        private void PrintNote(StudentNote note) 
+        {
+            //Change the console color based on the note type for better visibility
+            Console.ForegroundColor = note.NoteType.Name.ToLower() switch
+            {
+                "varning" => ConsoleColor.Red,
+                "frånvaro" => ConsoleColor.Yellow,
+                "beröm" => ConsoleColor.Green,
+                _ => ConsoleColor.Cyan //Default color for other note types
+            };
+
+            Console.Write($"[{note.NoteType.Name}] ");
+            Console.ResetColor();
+            Console.WriteLine($"({note.AddedDate:yyyy-MM-dd} - {note.Employee.FirstName} {note.Employee.LastName})");
+            Console.WriteLine($"{note.Comment}{consoleInput.N1}");
         }
     }
 }
