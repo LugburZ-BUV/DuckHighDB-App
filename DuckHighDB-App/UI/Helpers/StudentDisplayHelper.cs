@@ -48,7 +48,6 @@ namespace DuckHighDB_App.UI.Helpers
             DisplayStudents(sortedStudents);
             Console.WriteLine();
             ShowNoteOption(sortedStudents);
-            consoleInput.WaitForEnter();
         }
 
         /// <summary>
