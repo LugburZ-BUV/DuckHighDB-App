@@ -6,7 +6,7 @@ using System.Text;
 
 namespace DuckHighDB_App.UI.Helpers
 {
-    internal class StudentNoteHelper(ConsoleInputValidation consoleInput, DuckHighDbContext dbContext)
+    public class StudentNoteHelper(ConsoleInputValidation consoleInput, DuckHighDbContext dbContext)
     {
         /// <summary>
         /// Displays the available notes for the selected student.
@@ -42,9 +42,12 @@ namespace DuckHighDB_App.UI.Helpers
             if (choice == 1)
             {
                 AddNote(student);
+                consoleInput.WaitForEnter();
+                return;
             }
-            consoleInput.WaitForEnter();
+
             return;
+            
 
         }
 

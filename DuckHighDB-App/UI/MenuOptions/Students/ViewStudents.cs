@@ -31,7 +31,7 @@ namespace DuckHighDB_App.UI.MenuOptions.Students
             else if (choice == 1)
             {
                 var students = dbContext.Students.Include(s => s.Classes);
-                studentHelper.SortAndDisplay(students);
+                studentHelper.ShowNoteOption(studentHelper.SortAndDisplay(students));
                 return;
             }
 
@@ -55,7 +55,7 @@ namespace DuckHighDB_App.UI.MenuOptions.Students
             .Include(s => s.Classes)
             .Where(s => s.Classes.Any(c => c.ClassId == selectedClass.ClassId));
 
-            studentHelper.SortAndDisplay(studentsInClass);
+            studentHelper.ShowNoteOption(studentHelper.SortAndDisplay(studentsInClass));
         }
 
         /// <summary>

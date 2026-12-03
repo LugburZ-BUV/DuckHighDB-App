@@ -8,7 +8,7 @@ using System.Text;
 namespace DuckHighDB_App.UI.Helpers
 {
 
-    internal class EmployeeDisplayHelper(ConsoleInputValidation consoleInput, DuckHighDbContext dbContext)
+    public class EmployeeDisplayHelper(ConsoleInputValidation consoleInput, DuckHighDbContext dbContext)
     {
         private const int indexSpace = -10;
         private const int idSpace = -6;

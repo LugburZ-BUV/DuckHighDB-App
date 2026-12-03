@@ -29,7 +29,10 @@ namespace DuckHighDB_App
 
             TitleDisplayHelper titleHelper = new(consoleInput);
 
-            StudentDisplayHelper studentDisplayHelper = new(consoleInput, dbContext);
+            StudentNoteHelper studentNoteHelper = new(consoleInput, dbContext);
+
+            StudentDisplayHelper studentDisplayHelper = new(consoleInput, studentNoteHelper);
+
 
             IMenuOptions[] staffOptions = [
                 new EmployeeOverview("Avdelningar & Anställda", consoleInput, dbContext),
@@ -37,7 +40,7 @@ namespace DuckHighDB_App
             ];
 
             IMenuOptions[] studentOptions = [
-                //new AllStudents("Se alla elever", dbContext, studentDisplayHelper),
+                new UpdateStudent("Uppdatera Elevinformation", consoleInput, dbContext, studentDisplayHelper),
                 new ViewStudents("Klasser & Elever", consoleInput, dbContext, studentDisplayHelper),
             ];
             
@@ -50,6 +53,7 @@ namespace DuckHighDB_App
             new SubMenu("Elever", studentOptions, consoleInput, titleHelper),
             new SubMenu("Kurser", subjectOptions, consoleInput, titleHelper),
             ];
+
 
             MainMenu mainMenu = new(options, consoleInput, titleHelper);
 
