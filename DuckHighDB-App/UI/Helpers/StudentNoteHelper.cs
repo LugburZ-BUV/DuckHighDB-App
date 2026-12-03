@@ -61,6 +61,10 @@ namespace DuckHighDB_App.UI.Helpers
 
         }
 
+        /// <summary>
+        /// Stringbuilder for the option to add a note or go back.
+        /// </summary>
+        /// <returns></returns>
         static StringBuilder AddNoteOptionMenu()
         {
             var sb = new StringBuilder();
@@ -69,6 +73,10 @@ namespace DuckHighDB_App.UI.Helpers
             return sb;
         }
 
+        /// <summary>
+        /// Takes user input to add a new note to the selected student.
+        /// </summary>
+        /// <param name="student"></param>
         void AddNote(Student student)
         {
             EmployeeDisplayHelper emp = new(consoleInput, dbContext);
