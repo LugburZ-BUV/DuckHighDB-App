@@ -89,12 +89,12 @@ namespace DuckHighDB_App.UI.Helpers
             int typeChoice = consoleInput.ReadInteger($"{consoleInput.N1}Ange val: ", 1, noteTypes.Count, "Ogiltigt val.");
 
             var selectedType = noteTypes[typeChoice - 1]; //This is the noteType to add.
-                                                          //NOTE TYPE
+            //NOTE TYPE
 
 
             //COMMENT
             string comment = consoleInput.ReadText("Skriv din kommentar: ", 500); //This is the comment to add.
-                                                                                  //COMMENT
+            //COMMENT
 
 
             //EMPLOYEE
@@ -102,7 +102,7 @@ namespace DuckHighDB_App.UI.Helpers
 
             int empChoice = consoleInput.ReadInteger("Ange index för anställd: ", 1, employees.Count, "Ogiltligt val. Ange giltligt index.");
             var selectedEmployee = employees[empChoice - 1]; //This is the employee to add.
-                                                             //ENPLOYEE
+            //ENPLOYEE
 
 
             var newNote = new StudentNote
