@@ -6,7 +6,7 @@ using System.Text;
 
 namespace DuckHighDB_App.UI.Helpers
 {
-    internal class StudentDisplayHelper(ConsoleInputValidation consoleInput, DuckHighDbContext dbContext)
+    public class StudentDisplayHelper(ConsoleInputValidation consoleInput, StudentNoteHelper studentNoteHelper)
     {
         private const int indexSpace = -10;
         private const int idSpace = -6;
@@ -82,8 +82,6 @@ namespace DuckHighDB_App.UI.Helpers
             {
                 return;
             }
-
-            var studentNoteHelper = new StudentNoteHelper(consoleInput, dbContext);
 
             var selectedStudent = students[choice - 1];
             studentNoteHelper.DisplayStudentNotes(selectedStudent);
