@@ -51,7 +51,7 @@ namespace DuckHighDB_App.UI.Helpers
             Console.WriteLine(@$"{consoleInput.N1}{"Index",indexSpace}{"ID",idSpace} {"Namn",departmentSpace} {"Avdelning",departmentSpace} {"Befattning",teacherCountSpace}");
             Console.WriteLine(new string('-', lineSize));
             int index = 1;
-            foreach (var employee in employees)
+            foreach (var employee in employeeList)
             {
                 Console.WriteLine($"{index++,indexSpace} {employee.EmployeeId,idSpace} {employee.FirstName + " " + employee.LastName,departmentSpace} {employee.Department.Name,departmentSpace} {employee.Position.Name,teacherCountSpace}");
             }
