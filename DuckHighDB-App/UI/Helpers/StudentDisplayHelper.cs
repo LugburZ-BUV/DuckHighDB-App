@@ -70,7 +70,10 @@ namespace DuckHighDB_App.UI.Helpers
             }
         }
 
-
+        /// <summary>
+        /// Option to see notes for a student or return to previous menu.
+        /// </summary>
+        /// <param name="students"></param>
         void ShowNoteOption(List<Student> students) 
         {
             Console.Write(BuildNoteMenu(students));
